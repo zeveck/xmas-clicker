@@ -5,6 +5,7 @@ import { TOYS, RANKS, HAMMERS, HELPERS, UPGRADES, format, tally } from './rules.
 import * as Bench from './bench.js';
 import * as Audio from './audio.js';
 import * as Save from './state.js';
+import * as Pad from './padplay.js';
 
 const $ = (id) => document.getElementById(id);
 const DEBUG = new URLSearchParams(location.search).has('debug');
@@ -571,6 +572,16 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('keyup', (e) => held.delete(e.key));
 window.addEventListener('blur', () => held.clear());
 
+// A controller: its buttons do what the keys and clicks above do (padplay.js says which).
+Pad.setup({
+  tap, openPause, closePause,
+  card: () => card, eve: () => eve,
+  star: () => (star && !paused && !cardBlocking() ? Bench.starPos(star.t / R.STAR_DRIFT) : null),
+  catchStar: () => { Audio.unlock(); catchStar(); },
+  mute: () => { Audio.unlock(); toggleMute(); },
+  unlock: () => Audio.unlock(),
+});
+
 // ---------- Stars and the Star Rush ----------
 function scheduleStar() { nextStarIn = R.STAR_MIN + starRand() * (R.STAR_MAX - R.STAR_MIN); }
 function catchStar() {
@@ -643,6 +654,7 @@ function economy(dt) {
 }
 function frame(now) {
   requestAnimationFrame(frame);
+  Pad.tick(now);
   if (screen === 'workshop') {
     let dt = (now - lastTick) / 1000;
     lastTick = now;
@@ -728,7 +740,7 @@ window.__game = {
     progress: Math.floor(S.progress[S.toy]), made: S.made.slice(), helpers: S.helpers.slice(), hammer: S.hammer,
     upgrades: Object.keys(S.upgrades), rush: Math.round(rushLeft * 10) / 10, star: star ? Math.round(star.t * 10) / 10 : null,
     taps: S.stats.taps, paused, card: card?.type || null, queued: cards.length, pile: S.pile, pileToys: S.pileToys.length, phoneDone: S.phoneDone,
-    levelComplete: S.rank > levelStart || (levelStart >= 10 && eveStarted), gameWon: S.eveSeen,
+    levelComplete: S.rank > levelStart || (levelStart >= 10 && eveStarted), gameWon: S.eveSeen, input: Pad.lastInput(), controller: Pad.pad.id || null,
   }),
   frames: () => frameLog,
   levels: () => RANKS.length,

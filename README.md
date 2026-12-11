@@ -30,6 +30,7 @@ install, works on desktop and on phones.
 - **Elves:** the workshop only has room for so many: 4 at first, more with each promotion, and no limit once you're Chief Toy Officer.
 - **Shooting stars:** from Pretty Good Toy Maker on, catch one in the window for a 20-second Star Rush.
 - **Pause and settings:** Esc or P, or the gear button. **Mute:** M, or the speaker button.
+- **On a controller:** plug in a PS5 controller (USB or Bluetooth) and press any button; Xbox and others work too, with their own button names. It works best in Chrome or Edge. ✕, L1, R1, L2 and R2 all hammer, so your hands can take turns. The stick or d-pad moves through the toys and the shop, □ buys or picks, △ catches a shooting star, Options pauses and Create mutes. In menus, ✕ picks and ○ goes back.
 - On a phone, hold it either way up. You can install it from your browser's menu to play full screen, even offline.
 - Found a bug? Pause and pick "Report a bug", or press Ctrl+Shift+F (you'll need a GitHub account).
 

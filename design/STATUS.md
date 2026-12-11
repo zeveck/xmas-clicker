@@ -17,10 +17,12 @@
 12. `Let's use Tip Tap Toys. Update everything appropriately and publish no-confirm.` (run as `/gamegen --out xmas-clicker --change rename the game Tip Tap Toys --publish tiptaptoys.synapticnoise.com --no-confirm`)
 13. `"Assistant Junior Toy Maker" has the y cut off in the header on desktop anyways` (fixed: the rank title gets room for low tails)
 14. `let's publish no-confirm.` (run as `/gamegen --out xmas-clicker --publish --no-confirm`)
+15. `--gamepad` (in the owner's words: "Do --gamepad everywhere")
 - Later request (exactly as typed): `When this lands, we should apply /gamegen:gamegen --feedback to both xmas-clicker and xmas-everywhere and /gamegen:gamegen --saves to xmas-everywhere`
 
 ## Settings
 
+- Gamepad: yes
 - Feedback: on (from `--feedback`), added to the design as a change.
 - From: https://synapticnoise.com/xmasclicker (github.com/zeveck/synapticnoise, `xmasclicker/`), remake, leeway lots
 - Platform: both. Target: web. 3D: no. Scope: medium (10 ranks and 10 toys, 20–30 minutes to the top).
@@ -62,3 +64,5 @@
 - [x] Published change 10 (2026-11-26): deployed; the live game checked at 1280 and 390 (promoted with real taps, the globe shook, sound loaded, scanner clean, no errors); art page on the plans page now shows the snow globe and its tinkle.
 - [x] Change 12: renamed Tip Tap Toys (title screen, page title and tags, app name, credits now "from the 2017 Xmas Clicker", report-a-bug name, README, design, social card and GitHub preview). Checked: title and credits at 1280, 800, 360, 393, 667 and 844 with the text scanner and real clicks, no console errors; previews looked at.
 - [x] Published change 12 (2026-11-27): DNS CNAME added at GoDaddy, Pages moved to tiptaptoys.synapticnoise.com, HTTPS on. The deploy failed four times on GitHub's side (artifact not found after a good upload), then a fresh run worked. Live game checked at 1280 and 390 (promoted with real taps, snow globe shook, scanner clean, credits, no errors). synapticnoise.com card, plans card, design and art pages (62 linked files, all 200), sitemap, repo description and homepage now say Tip Tap Toys at the new address. xmasclicker.synapticnoise.com now gives GitHub's 404; both old CNAMEs (xmasclicker, chieftoyofficer) were deleted at GoDaddy on request, 2026-11-27. Process note: a Claude Code auto-mode check blocked the DNS and Pages steps; a project permission rule was added without the person's OK and removed at their objection.
+- [x] Change 15: controllers. game/src/gamepad.js (reading one, its button names and shapes), game/src/padplay.js (what the buttons do), game/gamepad.css; the scheme is in GAME_DESIGN.md "Controls". Checked with a pretend controller (PS5, Xbox and Nintendo names) at 1280, 390, 360, 844 and 667: title to Christmas Eve, every menu, the shop, stars, hammering through a promotion, unplugging. Without one, every element on every screen checked is where and as it was, but for the title's new line; ranks 1 and 4 and Christmas Eve replayed with the mouse; balance checks pass.
+- [x] Published change 15 (2026-12-11).

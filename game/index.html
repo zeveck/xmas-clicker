@@ -23,6 +23,7 @@
 <link rel="preload" href="fonts/mountains-of-christmas-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gamepad.css">
 <script src="vendor/report.js"></script>
 </head>
 <body>
@@ -44,6 +45,7 @@
     <button id="btn-start" class="btn-big">Start building</button>
     <button id="btn-howto" class="btn-quiet">How to play</button>
   </div>
+  <p class="pad-any" id="pad-any">or press any button on a controller</p>
   <a class="title-link left" href="https://synapticnoise.com/">synapticnoise.com</a>
   <a class="title-link right" href="https://github.com/zeveck/xmas-clicker" target="_blank" rel="noopener" title="Tip Tap Toys on GitHub: how it was made">GitHub</a>
 </section>
@@ -57,7 +59,8 @@
       <figure class="howto-card"><div class="howto-pic pic-2"><img src="assets/ui/cookie.webp" alt="" class="hp-cookie"><img src="assets/sprites/elf-helper.webp" alt="" class="hp-elf"><img src="assets/items/hammer-2.webp" alt="" class="hp-ham"></div><figcaption><b>Spend cookies</b> on better hammers and helpers who build for you, even while you're away.</figcaption></figure>
       <figure class="howto-card"><div class="howto-pic pic-3"><img src="assets/ui/cheer.webp" alt="" class="hp-cheer"><img src="assets/ui/santa-portrait.webp" alt="" class="hp-santa"></div><figcaption><b>Earn cheer</b> to get promoted. Every new rank unlocks a new toy, all the way to Chief Toy Officer.</figcaption></figure>
     </div>
-    <p class="howto-keys">Keys: Space or Enter hammers, 1–0 pick a toy, P pauses, M mutes.</p>
+    <p class="howto-keys keys-only">Keys: Space or Enter hammers, 1–0 pick a toy, P pauses, M mutes.</p>
+    <p class="howto-pad pad-only"><span><i class="pad-b" data-b="bottom"></i> <i class="pad-b" data-b="l1"></i> <i class="pad-b" data-b="r1"></i> <i class="pad-b" data-b="l2"></i> <i class="pad-b" data-b="r2"></i> all hammer, so your hands can take turns.</span> <span>The stick or <span style="white-space:nowrap">d-pad</span> moves through the toys and the shop<span class="pad-tabs"> (left and right change tabs)</span>,</span> <span>and <i class="pad-b" data-b="left"></i> buys or picks.</span> <span><i class="pad-b" data-b="top"></i> catches a shooting star.</span> <span><i class="pad-b" data-b="options"></i> pauses,</span> <span><i class="pad-b" data-b="create"></i> mutes.</span> <span class="pad-std" hidden>Controllers work best in Chrome or Edge.</span></p>
     <button id="btn-howto-back" class="btn-big">Got it</button>
   </div>
 </section>
@@ -86,8 +89,9 @@
       <div class="stage" id="stage">
         <canvas id="stage-canvas"></canvas>
         <div class="banner" id="banner" hidden></div>
-        <div class="tap-hint" id="tap-hint" hidden><svg class="hand"><use href="#i-hand"/></svg><span>Tap the bench!</span></div>
+        <div class="tap-hint" id="tap-hint" hidden><svg class="hand"><use href="#i-hand"/></svg><span><i class="pad-b pad-only" data-b="bottom"></i>Tap the bench!</span></div>
         <div class="rush-ring" id="rush-ring" hidden><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="rr-bg"/><circle cx="20" cy="20" r="16" class="rr-fg" id="rush-arc"/></svg><span>×5</span></div>
+        <div class="pad-star" id="pad-star" hidden><i class="pad-b" data-b="top"></i><span>Catch it!</span></div>
       </div>
       <div class="toy-strip">
         <span class="toy-name" id="toy-name">Wooden Tractor</span>
@@ -138,7 +142,8 @@
       <button class="btn-quiet" id="btn-credits">Credits</button>
       <button class="btn-quiet danger" id="btn-reset">Reset progress</button>
     </div>
-    <p class="keys-note" id="keys-note">Space or Enter: hammer · 1–0: pick a toy · P: pause · M: mute</p>
+    <p class="keys-note keys-only" id="keys-note">Space or Enter: hammer · 1–0: pick a toy · P: pause · M: mute</p>
+    <p class="pad-note pad-only"><span><i class="pad-b" data-b="bottom"></i> <i class="pad-b" data-b="l1"></i> <i class="pad-b" data-b="r1"></i> <i class="pad-b" data-b="l2"></i> <i class="pad-b" data-b="r2"></i> hammer</span> <span><i class="pad-b" data-b="left"></i> buy or pick</span> <span><i class="pad-b" data-b="top"></i> catch a star</span> <span><i class="pad-b" data-b="options"></i> pause</span> <span><i class="pad-b" data-b="create"></i> mute</span> <span class="pad-std" hidden>Controllers work best in Chrome or Edge.</span></p>
     <div class="credits" id="credits" hidden>
       <h2>Credits</h2>
       <p><b>Tip Tap Toys</b>: made by Rich Conlan, from the 2017 Xmas Clicker and Sean Dailey's elf prototype.</p>
@@ -148,6 +153,8 @@
     </div>
   </div>
 </div>
+
+<div class="pad-lost" id="pad-lost" role="status" hidden>Controller disconnected</div>
 
 <!-- Christmas Eve -->
 <div id="eve" class="overlay eve" hidden></div>

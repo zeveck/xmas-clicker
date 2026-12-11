@@ -1,0 +1,31 @@
+/* gamepad.css: playing with a controller. Nothing here shows until one is used (body.pad-on), but the title's one line. */
+body:not(.pad-on) .pad-only, .pad-on .keys-only { display: none !important; }
+.pad-on button:focus-visible { outline: none; }
+
+/* a button's name or shape */
+.pad-b { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex: none; height: 1.5em; min-width: 1.5em; border-radius: 99px;
+  background: var(--cocoa); color: #fff6e6; box-shadow: inset 0 0 0 1.5px #fff6e6bb, 0 0 0 1px var(--cocoa); font: 900 .85em/1 Nunito, sans-serif; text-shadow: none; white-space: nowrap; }
+.pad-b.wide { padding: 0 .5em; }
+.pad-b svg { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.card-btn .pad-b, .tap-hint .pad-b { margin: -.2em .4em 0 0; }
+
+/* the highlight: a gold band with dark edges, so it shows on cream, wood and night alike */
+.pad-on :is(.btn-big, .btn-quiet, .toggle)[data-pad] { position: relative; }
+.pad-on [data-pad] { scroll-margin: 46px 8px 18px; }
+.pad-on [data-pad]::before { content: ''; position: absolute; inset: -6px; border: 4px solid #ffcf3f; border-radius: 17px; box-shadow: 0 0 0 2px var(--cocoa), inset 0 0 0 1px var(--cocoa); pointer-events: none; }
+.pad-on .item.locked[data-pad] { opacity: .9; }
+.pad-on .pad-buy { position: absolute; left: -7px; bottom: -8px; z-index: 3; font-size: 16px; }
+
+/* "△ Catch it!" under a shooting star */
+.pad-star { position: absolute; margin-top: 4%; transform: translateX(-60%); display: flex; align-items: center; gap: 6px; pointer-events: none; background: var(--cream); border: 2px solid var(--cocoa); border-radius: 14px; padding: 3px 10px 3px 5px; font-weight: 900; font-size: clamp(13px, 2.8cqw, 17px); white-space: nowrap; box-shadow: 0 3px 0 #0006; }
+
+/* How to play, and the pause menu's line */
+.howto-pad { font-size: 14px; color: var(--cocoa-l); margin: 12px 0; line-height: 1.75; text-wrap: balance; }
+.pad-note { padding-top: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 12.5px; color: var(--cocoa-l); margin: 12px 0 0; }
+.pad-note span { white-space: nowrap; }
+@media (min-width: 900px) and (min-height: 501px) { .pad-tabs { display: none; } }
+
+.pad-any { position: absolute; left: 0; right: 0; bottom: calc(6vh - 36px + var(--sab)); margin: 0; text-align: center; pointer-events: none; font-size: 14px; color: #5a4a3a; }
+@media not all and (hover: hover) and (pointer: fine) { .pad-any { display: none; } }
+
+.pad-lost { position: fixed; left: 50%; top: calc(14px + var(--sat)); transform: translateX(-50%); z-index: 50; background: var(--cranberry); color: #fff7e6; border: 3px solid var(--cocoa); border-radius: 14px; padding: 7px 18px; font-weight: 900; box-shadow: 0 4px 0 #0007; white-space: nowrap; }

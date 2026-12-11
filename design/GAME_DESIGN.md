@@ -70,6 +70,23 @@ about a third of the work at every rank.
 | Mute | M, or the speaker button | The speaker button |
 | Report a bug (once published) | Ctrl+Shift+F from anywhere (Ctrl on a Mac too), or "Report a bug" in pause and settings | "Report a bug" in pause and settings |
 
+**Controllers** (PS5 names first; each controller shows its own):
+
+| Action | Controller |
+|---|---|
+| Hammer the toy | ✕ (bottom), L1, R1, L2 or R2: one hit per press of each, so the hands can take turns |
+| Move the highlight through the toys and the shop | Left stick or d-pad. On phone layouts, left or right past the edge changes tab |
+| Buy or pick what's highlighted | □ (left) |
+| Catch a shooting star | △ (top), any time it's up ("△ Catch it!" follows it) |
+| Close a card | ○, or ✕ after 0.6 s without hammering, so hammering never closes one (after the 1 s guard) |
+| Menus | Stick or d-pad moves, ✕ picks, ○ goes back; the right stick scrolls |
+| Pause and settings | Options |
+| Mute | Create |
+
+In the workshop the highlight is always up and ✕ never buys, so hammering
+and shopping never get in each other's way. Unplugging the controller pauses
+the game.
+
 - **Phones (portrait):** from top to bottom: the top bar (two rows), the
   stage (full width, 4:3), the toy's name and work bar, the shop panel, and
   the tab bar inside the home-bar safe area. Four tabs (Toys, Hammers,
