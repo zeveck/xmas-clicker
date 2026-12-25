@@ -92,7 +92,7 @@ gh-feedback { font-family: Nunito, system-ui, sans-serif; }
   .hp-ham { right: 2%; }
   .howto-box h2 { font-size: 30px; }
 }
-@media (pointer: coarse) { .howto-keys { display: none; } }
+@media (pointer: coarse) { html:not(.pc) .howto-keys { display: none; } }
 
 /* The workshop */
 #game {
@@ -316,7 +316,7 @@ gh-feedback { font-family: Nunito, system-ui, sans-serif; }
 .pause-buttons { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .pause-buttons button { min-width: 230px; }
 .keys-note { font-size: 12.5px; color: var(--cocoa-l); margin: 12px 0 0; }
-@media (pointer: coarse) { .keys-note { display: none; } }
+@media (pointer: coarse) { html:not(.pc) .keys-note { display: none; } }
 .credits { position: absolute; inset: 0; background: var(--cream); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-size: 14.5px; }
 .credits p { margin: 0 0 8px; }
 .credits h2 { margin-bottom: 10px; }
