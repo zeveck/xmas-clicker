@@ -112,7 +112,7 @@ function press(i, t, wasOn) {
 }
 
 // ---------- once a frame ----------
-let lastScope = '', dressAt = 0;
+let lastScope = '', dressAt = 0, createDown = false;
 function dress() {
   paintButtons();
   const b = $('card-btn');
@@ -133,12 +133,15 @@ export function tick(t) {
   if (pad.seen) $('pad-any').hidden = true;
   if (pad.connected && !$('pad-lost').hidden) $('pad-lost').hidden = true;
   if (r.lost && padOn()) { game.openPause(); $('pad-lost').hidden = false; }
-  if (!pad.connected) { unlight(); starSign(); return; }
+  if (!pad.connected) { createDown = false; unlight(); starSign(); return; }
   const wasOn = padOn();
   if (r.used) { usedInput('gamepad'); game.unlock(); }
-  if (!padOn()) return;
+  if (!padOn()) { createDown = false; return; }
+  // Create acts as it's let go: held for a second, it reports a bug instead (vendor/report.js)
+  if (r.pressed.includes(CREATE)) { r.pressed = r.pressed.filter((i) => i !== CREATE); createDown = true; }
   if (!wasOn || t > dressAt) { dressAt = t + 150; dress(); }
-  if (window.gameReport?.isOpen()) { if (r.pressed.includes(BACK)) window.gameReport.close(); starSign(); return; }
+  if (window.gameReport?.isOpen()) { createDown = false; if (r.pressed.includes(BACK)) window.gameReport.close(); starSign(); return; }
+  if (createDown && !pad.held[CREATE]) { createDown = false; r.pressed.push(CREATE); }
   scopeChanged(scopeNow());
   if (pad.waitLetGo) r.dir = null;
   for (const i of r.pressed) press(i, t, wasOn);
